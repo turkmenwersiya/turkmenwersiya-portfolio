@@ -215,7 +215,7 @@ body {
   }
 }
 
-/* --- Mobil menu button + right drawer --- */
+/* --- Mobil menu button + small popup above the bar --- */
 .tw-mob-nav .tw-mob-more {
   flex: 1 1 0;
   gap: 5px;
@@ -249,28 +249,29 @@ body {
 .tw-mob-drawer__back {
   position: absolute;
   inset: 0;
-  background: color-mix(in oklab, #000 42%, transparent);
+  background: color-mix(in oklab, #000 22%, transparent);
 }
 
 .tw-mob-drawer__panel {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(82vw, 300px);
+  right: 10px;
+  bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  width: min(58vw, 200px);
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  gap: 2px;
+  padding: 10px 8px 8px;
   background: var(--color-bg);
-  border-left: 1px solid var(--color-line);
-  box-shadow: -18px 0 40px rgba(0, 0, 0, 0.14);
-  animation: tw-drawer-in 0.22s ease-out;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  transform-origin: right bottom;
+  animation: tw-pop-in 0.16s ease-out;
 }
 
-@keyframes tw-drawer-in {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+@keyframes tw-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -281,11 +282,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  padding-left: 8px;
+  margin-bottom: 4px;
 }
 
 .tw-mob-drawer__title {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -293,8 +295,8 @@ body {
 }
 
 .tw-mob-drawer__close {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -302,7 +304,7 @@ body {
   border: 1px solid var(--color-line-strong);
   background: transparent;
   color: var(--color-fg);
-  font-size: 18px;
+  font-size: 14px;
   line-height: 1;
   cursor: pointer;
 }
@@ -316,10 +318,10 @@ body {
 .tw-mob-drawer__link {
   display: flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 12px;
-  border-radius: 14px;
-  font-size: 15px;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--color-fg);
   text-decoration: none;
