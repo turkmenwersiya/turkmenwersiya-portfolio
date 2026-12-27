@@ -195,3 +195,22 @@ body {
     inset: -14px -6px;
   }
 }
+
+/* --- Services & Contact pages --- */
+@media (max-width: 480px) {
+  .tw-mob-nav .tw-nav-link {
+    font-size: 11.5px;
+    padding: 0 2px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1150px) {
+  .tw-topbar .tw-nav-clock {
+    display: none !important;
+  }
+  .tw-desk-nav {
+    gap: 1rem !important;
+  }
+}
