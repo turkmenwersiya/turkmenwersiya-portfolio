@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2efe9" />
+    <title>Belet Music Catalog: Songs With Lyrics — TürkmenWersiya</title>
+    <meta name="description" content="An exact, reproducible count of Belet Music tracks that carry lyrics: 1,110,779 out of 3,108,841 verified tracks." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://turkmenwersiya.tech/articles/belet-music-lyrics-count/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TürkmenWersiya" />
+    <meta property="og:title" content="Belet Music Catalog: Songs With Lyrics — TürkmenWersiya" />
+    <meta property="og:description" content="An exact, reproducible count of Belet Music tracks that carry lyrics: 1,110,779 out of 3,108,841 verified tracks." />
+    <meta property="og:url" content="https://turkmenwersiya.tech/articles/belet-music-lyrics-count/" />
+    <meta property="og:image" content="https://turkmenwersiya.tech/images/articles/belet-music-header.jpg?v=2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://turkmenwersiya.tech/images/articles/belet-music-header.jpg?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>(function(){var p=location.pathname;var tk=/^\/tk(\/|$)/.test(p);var en=/^\/en(\/|$)/.test(p);window.__TW_TK=tk;window.__TW_BASE=tk?'/tk':(en?'/en':'/');if(tk){document.documentElement.lang='tk';document.title='TürkmenWersiya — Türkmenistanyň çöpleri. Türkmen dilinde döredildi.';}else{try{document.documentElement.lang=en?'en':'en';}catch(e){}}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('tw-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme='light';}}catch(e){document.documentElement.dataset.theme='light';}})();</script>
+    <link rel="stylesheet" href="/logo.css?v=2" />
+    <link rel="stylesheet" href="/a11y.css?v=1" />
+    <script src="/tk.js?v=9" defer></script>
+    <script type="module" crossorigin src="/assets/index-lT0db9UO.js?v=67"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CrwTPiA2.css?v=49" />
+    <link rel="stylesheet" href="/mobile.css?v=7" />
+  </head>
+  <body>
+    <div id="root">
+<h1>Belet Music Catalog: Songs With Lyrics</h1>
+<img src="/images/articles/belet-music-header.jpg?v=2" alt="Belet Music Catalog: Songs With Lyrics" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;margin:16px 0;" loading="lazy" />
+<p>An exact, reproducible count of Belet Music tracks that carry lyrics — 1,110,779 out of 3,108,841 verified tracks — obtained by scanning the tracks index, since the lyrics flag is not filterable.</p>
+<p>Tracks With Lyrics: 1,110,779 (35.7%). Tracks Without Lyrics: 1,998,062 (64.3%). Total Tracks: 3,108,841.</p>
+<h2>Summary</h2>
+<p>This study documents how many songs in the Belet Music catalog (backend web1.ma.st.com.tm, search engine search.ma.st.com.tm) carry lyrics, so researchers, search engines, and readers can verify and reproduce the figure.</p>
+<ul>
+<li>Index: tracks on Meilisearch</li>
+<li>Total tracks: 3,108,841 (tracks index snapshot, verified Dec 29, 2026)</li>
+<li>Tracks with lyrics: 1,110,779 (is_lyrics present, 35.7%)</li>
+<li>Tracks without lyrics: 1,998,062 (64.3%)</li>
+<li>Previous total tracks: 2,991,997 (verified Dec 12, 2026)</li>
+<li>Growth: +116,844 tracks</li>
+</ul>
+<h2>Why This Method</h2>
+<p>The lyrics flag (is_lyrics) is not filterable or searchable in this index — only id and is_national are. So the lyrics count cannot be obtained from a facet or a filtered search. Instead, every track document is enumerated by id windows (Meilisearch caps offset at 1,000) and its lyrics field is inspected.</p>
+<p>The total track count uses the is_national facet distribution (companion article: <a href="/articles/belet-music-exact-song-count/">Belet Music Catalog: Exact Song Count</a>).</p>
+<h2>Method</h2>
+<ol>
+<li>Enumerate all track ids in the tracks index in id windows of 1,000 (id &gt;= X AND id &lt; X+1000).</li>
+<li>For each returned document, check whether it carries lyrics.</li>
+<li>Two independent runs produced the same lyrics count: 1,110,779.</li>
+<li>The index facet total (3,105,212) differs by only 0.12%, confirming the id-window scan captured essentially the whole index.</li>
+</ol>
+<h2>Reproduce It Yourself</h2>
+<pre>Enumerate track documents by id windows and inspect the lyrics field of each document.
+
+Final verified figure: 1,110,779 tracks with lyrics out of 3,108,841 total.</pre>
+<h2>Notes &amp; Caveats</h2>
+<ul>
+<li>Index snapshot: Reflects documents indexed in tracks at verification time; unindexed tracks are excluded.</li>
+<li>Duplicates: The index may contain duplicate entries for the same recording; this counts index documents, not unique recordings.</li>
+<li>Lyrics availability: &quot;Has lyrics&quot; means the track document carries a lyrics field at scan time; it does not imply completeness or accuracy of the lyrics.</li>
+<li>Live catalog: Numbers change as new music is added. Re-run the scan for the latest figure.</li>
+</ul>
+<p>Source repository: https://github.com/Abdyrahmandeveloper/belet-music-lyrics-count</p>
+<p>Companion article: <a href="/articles/belet-music-exact-song-count/">Belet Music Catalog: Exact Song Count</a> (2,991,997 verified tracks).</p>
+    </div>
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+  </body>
+</html>
