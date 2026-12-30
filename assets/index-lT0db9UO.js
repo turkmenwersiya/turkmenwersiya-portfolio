@@ -23,7 +23,7 @@ Error generating stack: `+e.message+`
     "metric": "1,110,779",
     "metricUnit": "tracks with lyrics",
     "title": "Belet Music Catalog: Songs With Lyrics",
-    "summary": "An exact, reproducible count of Belet Music tracks that carry lyrics: 1,110,779 out of 3,108,841 verified tracks (35.7%) — plus the full scan method and a 1,110,779-track lyrics download report.",
+    "summary": "An exact, reproducible count of Belet Music tracks that carry lyrics: 1,110,779 out of 3,108,841 verified tracks (35.7%) — plus the full scan method.",
     "repo": "https://github.com/Abdyrahmandeveloper/belet-music-lyrics-count",
     "image": "/images/articles/belet-music-header.jpg?v=2",
     "miniBars": [
@@ -144,51 +144,7 @@ Error generating stack: `+e.message+`
             "The id-window scan found 3,108,855 documents; this differs from the facet total by 14 documents (0.0005%), due to index snapshot timing."
           ]
         ]
-      },
-      {
-        "id": "download",
-        "title": "Lyrics Download Report",
-        "paragraphs": [
-          "On December 30, 2026 the lyrics of every catalog song with lyrics were saved into song-named folders. The run processed all 1,110,779 songs with zero errors:"
-        ],
-        "table": {
-          "head": [
-            "Result",
-            "Count"
-          ],
-          "numCols": [
-            1
-          ],
-          "rows": [
-            [
-              "Catalog songs with lyrics",
-              "1,110,779"
-            ],
-            [
-              "New lyric files written",
-              "911,911"
-            ],
-            [
-              "Already present (skipped)",
-              "198,832"
-            ],
-            [
-              "Empty lyrics",
-              "36"
-            ],
-            [
-              "Errors",
-              "0"
-            ],
-            [
-              "Total lyric files",
-              "1,110,743 (99.997%)"
-            ]
-          ],
-          "note": "911,911 + 198,832 + 36 = 1,110,779 — every catalog song is accounted for."
-        }
-      },
-      {
+      }, {
         "id": "reproduce",
         "title": "Reproduce It Yourself",
         "paragraphs": [

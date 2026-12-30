@@ -1,5 +1,5 @@
-const CACHE_NAME = 'turkmenwersiya-v18';
-const PRECACHE = ['/', '/logo.css?v=2', '/mobile.css?v=7', '/tk.js?v=10', '/images/silksong-icon.png', '/images/hollow-knight-icon.png', '/manifest.json', '/favicon-32.png', '/services/', '/contact/'];
+const CACHE_NAME = 'turkmenwersiya-v19';
+const PRECACHE = ['/', '/logo.css?v=2', '/mobile.css?v=7', '/tk.js?v=11', '/images/silksong-icon.png', '/images/hollow-knight-icon.png', '/manifest.json', '/favicon-32.png', '/services/', '/contact/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
