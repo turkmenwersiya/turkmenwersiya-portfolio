@@ -2,6 +2,9 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "turkmenwersiya-portfolio",
   "compatibility_date": "2026-12-18",
+  "routes": [
+    { "pattern": "turkmenwersiya.tech/*", "zone_name": "turkmenwersiya.tech" }
+  ],
   "assets": {
     "directory": ".",
     "not_found_handling": "single-page-application"
