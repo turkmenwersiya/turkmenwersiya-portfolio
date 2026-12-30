@@ -74,12 +74,16 @@
   </url>
   <url>
     <loc>https://turkmenwersiya.tech/articles/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://turkmenwersiya.tech/images/articles/belet-music-header.jpg</image:loc>
       <image:title>Belet Music Catalog: Exact Song Count</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://turkmenwersiya.tech/images/articles/belet-music-header.jpg</image:loc>
+      <image:title>Belet Music Catalog: Songs With Lyrics — 1,110,779 tracks with lyrics</image:title>
     </image:image>
     <image:image>
       <image:loc>https://turkmenwersiya.tech/images/articles/belet-film-header.jpg</image:loc>
@@ -88,12 +92,12 @@
   </url>
   <url>
     <loc>https://turkmenwersiya.tech/articles/belet-music-exact-song-count/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://turkmenwersiya.tech/images/articles/belet-music-header.jpg</image:loc>
-      <image:title>Belet Music Catalog: Exact Song Count — 2,991,997 verified tracks</image:title>
+      <image:title>Belet Music Catalog: Exact Song Count — 3,120,256 verified tracks</image:title>
       <image:caption>An exact, reproducible measurement of the Belet Music catalog.</image:caption>
     </image:image>
   </url>
@@ -110,7 +114,7 @@
   </url>
   <url>
     <loc>https://turkmenwersiya.tech/articles/belet-music-lyrics-count/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>

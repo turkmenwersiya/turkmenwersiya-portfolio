@@ -399,3 +399,17 @@ body{background-color:var(--color-bg);color:var(--color-fg);transition:backgroun
   .tw-ver-card-art{height:100%;max-height:460px}
   .tw-ver-detail-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr);gap:4rem}
 }
+
+.tw-art-table-wrap{margin-top:1.25rem;overflow-x:auto;border:1px solid var(--color-line);border-radius:18px;background:var(--color-surface-2)}
+.tw-art-table{width:100%;border-collapse:collapse;font-size:0.9rem;min-width:420px}
+.tw-art-table th,.tw-art-table td{padding:0.8rem 1rem;text-align:left;border-bottom:1px solid var(--color-line);vertical-align:top}
+.tw-art-table tr:last-child td{border-bottom:0}
+.tw-art-table th{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-faint);font-weight:500;background:var(--color-surface)}
+.tw-art-table td{color:var(--color-muted)}
+.tw-art-table td:first-child{color:var(--color-fg)}
+.tw-art-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw-art-table tbody tr:hover td{background:var(--color-surface)}
+.tw-art-table-link{color:var(--color-fg);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.tw-art-table-link:hover{color:var(--color-accent)}
+.tw-art-table-note{font-size:0.82rem;color:var(--color-faint);padding:0.6rem 1rem 0.9rem}
+@media (max-width:640px){.tw-art-table{font-size:0.82rem;min-width:380px}.tw-art-table th,.tw-art-table td{padding:0.65rem 0.7rem}}

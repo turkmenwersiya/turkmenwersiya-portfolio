@@ -6,16 +6,17 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f2efe9" />
     <title>Belet Music Catalog: Exact Song Count — TürkmenWersiya</title>
-    <meta name="description" content="An exact, reproducible measurement of the Belet Music catalog: 2,991,997 verified tracks." />
+    <meta name="description" content="An exact, reproducible measurement of the Belet Music catalog: 3,120,256 verified tracks (December 30, 2026), up from 2,991,997 on December 12, 2026." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://turkmenwersiya.tech/articles/belet-music-exact-song-count/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TürkmenWersiya" />
     <meta property="og:title" content="Belet Music Catalog: Exact Song Count — TürkmenWersiya" />
-    <meta property="og:description" content="An exact, reproducible measurement of the Belet Music catalog: 2,991,997 verified tracks." />
+    <meta property="og:description" content="An exact, reproducible measurement of the Belet Music catalog: 3,120,256 verified tracks." />
     <meta property="og:url" content="https://turkmenwersiya.tech/articles/belet-music-exact-song-count/" />
     <meta property="og:image" content="https://turkmenwersiya.tech/images/articles/belet-music-header.jpg?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Belet Music Catalog: Exact Song Count — TürkmenWersiya" />
     <meta name="twitter:image" content="https://turkmenwersiya.tech/images/articles/belet-music-header.jpg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -26,49 +27,132 @@
     <link rel="stylesheet" href="/logo.css?v=2" />
     <link rel="stylesheet" href="/a11y.css?v=1" />
     <script src="/tk.js?v=9" defer></script>
-    <script type="module" crossorigin src="/assets/index-lT0db9UO.js?v=67"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CrwTPiA2.css?v=49" />
+    <script type="module" crossorigin src="/assets/index-lT0db9UO.js?v=68"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CrwTPiA2.css?v=50" />
     <link rel="stylesheet" href="/mobile.css?v=7" />
   </head>
   <body>
     <div id="root">
-<h1>Belet Music Catalog: Exact Song Count</h1>
-<img src="/images/articles/belet-music-header.jpg?v=2" alt="Belet Music Catalog: Exact Song Count" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;margin:16px 0;" loading="lazy" />
-<p>An exact, reproducible measurement of the Belet Music catalog using Meilisearch's is_national facet distribution — bypassing the 1,000-result cap on estimatedTotalHits.</p>
-<p>Total Tracks: 2,991,997 (tracks index snapshot). International: 2,958,894 (is_national = false, 98.9%). National: 33,103 (is_national = true, 1.1%).</p>
-<h2>Summary</h2>
-<p>This study documents the exact number of songs in the Belet Music catalog (backend web1.ma.st.com.tm, search engine search.ma.st.com.tm) so that researchers, search engines, and readers can verify and reproduce the figure.</p>
-<ul>
-<li>Index: tracks on Meilisearch</li>
-<li>Facet used: is_national (partitions every document into true or false)</li>
-<li>International tracks: 2,958,894 (is_national = false)</li>
-<li>National tracks: 33,103 (is_national = true)</li>
-<li>Exact total: 2,958,894 + 33,103 = 2,991,997 tracks</li>
-<li>Verified on: December 12, 2026</li>
-</ul>
-<h2>Why This Method</h2>
-<p>Meilisearch's estimatedTotalHits field is capped by default at 1,000 and only returns an estimate rather than an exact count.</p>
-<p>To obtain the true total, we query the facetDistribution of the is_national facet. Because every track is either national or not, the two facet buckets partition the entire index with zero overlap. Summing both values returns the exact document count in the tracks index.</p>
-<h2>Reproduce It Yourself</h2>
-<pre>curl -s -X POST 'https://search.ma.st.com.tm/indexes/tracks/search' \
+<article class="tw-art-wrap">
+  <a class="tw-art-back" href="/articles/">All articles</a>
+  <header class="tw-art-reader-head">
+    <img src="/images/articles/belet-music-header.jpg?v=2" alt="Belet Music Catalog: Exact Song Count" width="1200" height="630" loading="lazy" />
+    <span class="tw-art-badge">Data Research</span>
+    <h1 class="tw-art-reader-title">Belet Music Catalog: Exact Song Count</h1>
+    <p class="tw-art-reader-lead">An exact, reproducible measurement of the Belet Music catalog using Meilisearch's is_national facet distribution — 3,120,256 tracks (December 30, 2026), up from 2,991,997 on December 12, 2026.</p>
+    <div class="tw-art-meta-row">
+      <div><span class="tw-art-meta-k">Author</span><span class="tw-art-meta-v">Abdyrahman Döwletgulyýew</span></div>
+      <div><span class="tw-art-meta-k">Verified on</span><span class="tw-art-meta-v">2026-12-30</span></div>
+      <div><span class="tw-art-meta-k">Reading time</span><span class="tw-art-meta-v">4 min read</span></div>
+      <div><span class="tw-art-meta-k">Source repository</span><a class="tw-art-meta-v" href="https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count">GitHub</a></div>
+    </div>
+  </header>
+  <div class="tw-art-stats">
+    <div class="tw-art-stat tw-art-stat-accent"><p class="tw-art-stat-label">Total Tracks</p><p class="tw-art-stat-val">3,120,256</p><p class="tw-art-stat-sub">live facet query · Dec 30, 2026</p></div>
+    <div class="tw-art-stat"><p class="tw-art-stat-label">International</p><p class="tw-art-stat-val">3,087,183</p><p class="tw-art-stat-sub">is_national = false (98.9%)</p></div>
+    <div class="tw-art-stat"><p class="tw-art-stat-label">National</p><p class="tw-art-stat-val">33,073</p><p class="tw-art-stat-sub">is_national = true (1.1%)</p></div>
+  </div>
+  <div class="tw-art-body-grid">
+    <aside class="tw-art-toc">
+      <p class="tw-art-toc-title">On this page</p>
+      <ul class="tw-art-toc-list">
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#method">Why This Method</a></li>
+        <li><a href="#history">Count History</a></li>
+        <li><a href="#reproduce">Reproduce It Yourself</a></li>
+        <li><a href="#turkmen">Türkmençe gysgaça</a></li>
+        <li><a href="#caveats">Notes &amp; Caveats</a></li>
+        <li><a href="#citation">Citation</a></li>
+      </ul>
+    </aside>
+    <div class="tw-art-prose">
+      <section id="summary" class="tw-art-sec">
+        <h2 class="tw-art-h2">Summary</h2>
+        <p class="tw-art-p">This study documents the exact number of songs in the Belet Music catalog (backend web1.ma.st.com.tm, search engine search.ma.st.com.tm) so that researchers, search engines, and readers can verify and reproduce the figure.</p>
+        <p class="tw-art-p">Because every track is either national or not, the two values of the is_national facet partition the entire index. Adding them gives the exact document count.</p>
+        <div class="tw-art-table-wrap">
+          <table class="tw-art-table">
+            <thead><tr><th>Facet value</th><th class="num">Tracks</th><th class="num">Share</th></tr></thead>
+            <tbody>
+              <tr><td>is_national = false (international)</td><td class="num">3,087,183</td><td class="num">98.9%</td></tr>
+              <tr><td>is_national = true (national)</td><td class="num">33,073</td><td class="num">1.1%</td></tr>
+              <tr><td><strong>Total tracks</strong></td><td class="num"><strong>3,120,256</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="method" class="tw-art-sec">
+        <h2 class="tw-art-h2">Why This Method</h2>
+        <p class="tw-art-p">Meilisearch's estimatedTotalHits field is capped by default at 1,000 and only returns an estimate rather than an exact count.</p>
+        <p class="tw-art-p">To obtain the true total, we query the facetDistribution of the is_national facet. Because every track is either national or not, the two facet buckets partition the entire index with zero overlap. Summing both values returns the exact document count in the tracks index.</p>
+      </section>
+      <section id="history" class="tw-art-sec">
+        <h2 class="tw-art-h2">Count History</h2>
+        <p class="tw-art-p">The catalog is growing. Every snapshot below uses the same read-only facet query, so the numbers are directly comparable.</p>
+        <div class="tw-art-table-wrap">
+          <table class="tw-art-table">
+            <thead><tr><th>Date</th><th class="num">Total tracks</th><th class="num">International</th><th class="num">National</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Dec 12, 2026</td><td class="num">2,991,997</td><td class="num">2,958,894</td><td class="num">33,103</td><td>First verified snapshot</td></tr>
+              <tr><td>Dec 29, 2026</td><td class="num">3,108,841</td><td class="num">—</td><td class="num">—</td><td>Snapshot used for the lyrics study</td></tr>
+              <tr><td><strong>Dec 30, 2026</strong></td><td class="num"><strong>3,120,256</strong></td><td class="num"><strong>3,087,183</strong></td><td class="num"><strong>33,073</strong></td><td>Latest live query</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tw-art-list">
+          <li><strong>Growth:</strong> +128,259 tracks (+4.3%) since December 12, 2026.</li>
+        </ul>
+      </section>
+      <section id="reproduce" class="tw-art-sec">
+        <h2 class="tw-art-h2">Reproduce It Yourself</h2>
+        <p class="tw-art-p">Run the following read-only request to inspect the live facetDistribution.is_national values:</p>
+        <pre class="tw-art-code"><code>curl -s -X POST 'https://search.ma.st.com.tm/indexes/tracks/search' \
   -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{"q":"","limit":0,"facets":["is_national"]}'
 
-// Response facetDistribution.is_national:
+// Response facetDistribution.is_national (Dec 30, 2026):
 {
-  "false": 2958894,
-  "true": 33103
+  "false": 3087183,
+  "true": 33073
 }
-// 2,958,894 + 33,103 = 2,991,997</pre>
-<h2>Notes &amp; Caveats</h2>
-<ul>
-<li>Index snapshot: Reflects documents indexed in tracks at verification time; unindexed tracks are excluded.</li>
-<li>Duplicates: The index may contain duplicate entries for the same recording; this counts index documents, not unique recordings.</li>
-<li>Live catalog: Numbers change as new music is added. Re-run the query above for the latest figure.</li>
-</ul>
-<p>Source repository: https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count</p>
-</div>
+// 3,087,183 + 33,073 = 3,120,256</code></pre>
+      </section>
+      <section id="turkmen" class="tw-art-sec" lang="tk">
+        <h2 class="tw-art-h2">Türkmençe gysgaça</h2>
+        <p class="tw-art-p">Belet Music katalogynyň kesin sany 30.12.2026 ýagdaýyna görä 3 120 256 aýdym: 3 087 183 daşary ýurt aýdymy (98,9%) we 33 073 milli aýdym (1,1%). Meilisearch-iň estimatedTotalHits meýdany 1 000 bilen çäklendirilendir we diňe takmynan san berýär. Kesin jemi san almak üçin is_national fasеtiniň facetDistribution gymmaty ulanylýar; iki gymmatyň jemi indeksdäki resminamalaryň kesin sanyny berýär.</p>
+        <p class="tw-art-p">Iň soňky gezek 12.12.2026-da tassyklandy san 2 991 997 boldy. Şondan bäri katalog +128 259 aýdym (+4,3%) ösdi.</p>
+        <div class="tw-art-table-wrap">
+          <table class="tw-art-table">
+            <thead><tr><th>Sene</th><th class="num">Jemi</th><th class="num">Daşary ýurt</th><th class="num">Milli</th></tr></thead>
+            <tbody>
+              <tr><td>12.12.2026</td><td class="num">2 991 997</td><td class="num">2 958 894</td><td class="num">33 103</td></tr>
+              <tr><td>29.12.2026</td><td class="num">3 108 841</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td><strong>30.12.2026</strong></td><td class="num"><strong>3 120 256</strong></td><td class="num"><strong>3 087 183</strong></td><td class="num"><strong>33 073</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="caveats" class="tw-art-sec">
+        <h2 class="tw-art-h2">Notes &amp; Caveats</h2>
+        <ul class="tw-art-list">
+          <li><strong>Index snapshot:</strong> Reflects documents indexed in tracks at verification time; unindexed tracks are excluded.</li>
+          <li><strong>Duplicates:</strong> The index may contain duplicate entries for the same recording; this counts index documents, not unique recordings.</li>
+          <li><strong>Live catalog:</strong> Numbers change as new music is added. Re-run the query above for the latest figure.</li>
+        </ul>
+      </section>
+      <section id="citation" class="tw-art-sec">
+        <h2 class="tw-art-h2">Citation</h2>
+        <blockquote class="tw-art-cite">Abdyrahmandeveloper, "Belet Music Catalog: Exact Song Count", GitHub, https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count, verified 2026-12-30 (previous snapshot 2026-12-12).</blockquote>
+      </section>
+    </div>
+  </div>
+  <div class="tw-art-next">
+    <p class="tw-art-meta-k">Next article</p>
+    <a class="tw-art-next-link" href="/articles/belet-film-video-count/">Inside Belet Film: Counting All 36,993 Films and Videos</a>
+  </div>
+</article>
+    </div>
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
   </body>
 </html>
