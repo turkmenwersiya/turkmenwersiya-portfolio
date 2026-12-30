@@ -23,7 +23,7 @@ Error generating stack: `+e.message+`
     "metric": "1,110,779",
     "metricUnit": "tracks with lyrics",
     "title": "Belet Music Catalog: Songs With Lyrics",
-    "summary": "An exact, reproducible count of Belet Music tracks that carry lyrics: 1,110,779 out of 3,108,841 verified tracks (35.7%) — plus the full scan method and a 1.1 million-track lyrics download report.",
+    "summary": "An exact, reproducible count of Belet Music tracks that carry lyrics: 1,110,779 out of 3,108,841 verified tracks (35.7%) — plus the full scan method and a 1,110,779-track lyrics download report.",
     "repo": "https://github.com/Abdyrahmandeveloper/belet-music-lyrics-count",
     "image": "/images/articles/belet-music-header.jpg?v=2",
     "miniBars": [
@@ -195,49 +195,6 @@ Error generating stack: `+e.message+`
           "Fetch the exact total and the facet split with one read-only request:"
         ],
         "code": "curl -s -X POST 'https://search.ma.st.com.tm/indexes/tracks/search' \\\n  -H 'Authorization: Bearer YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"q\":\"\",\"limit\":0,\"facets\":[\"is_national\"]}'\n\n// Response facetDistribution.is_national (Dec 30, 2026):\n{\n  \"false\": 3087183,\n  \"true\": 33073\n}\n// 3,087,183 + 33,073 = 3,120,256 total tracks (Dec 30, 2026)\n\n// Lyrics count: enumerate track documents by id windows and inspect\n// the lyrics field of each document.\n// Verified figure (Dec 29, 2026): 1,110,779 tracks with lyrics."
-      },
-      {
-        "id": "turkmen",
-        "title": "Türkmençe gysgaça",
-        "paragraphs": [
-          "Belet Music katalogynyň jemi 3 108 841 aýdymyndan 1 110 779-synyň (35,7%) sözi bar. Söz belgisi (is_lyrics) gözleg indeksinde süzgüç ýa-da gözleg üçin elýeterli däl — diňe id we is_national elýeterli. Şonuň üçin her bir aýdym resminamasy id aralyklary boýunça sanaldy we lyrics meýdany barlanyň.",
-          "29.12.2026-da geçirilen iki garaşsyz barlag birmeňzeş san berdi: 1 110 779. 30.12.2026-da sözler aýdym ady boýunça papkalara ýazdyryldy: 911 911 faýl täze ýazyldy, 198 832 faýl öň bar boldy, 36 aýdymyň sözi boş çykdy, ýalňyş bolmady."
-        ],
-        "table": {
-          "head": [
-            "Görkeziji",
-            "San"
-          ],
-          "numCols": [
-            1
-          ],
-          "rows": [
-            [
-              "Jemi aýdym",
-              "3 108 841"
-            ],
-            [
-              "Sözli aýdym",
-              "1 110 779 (35,7%)"
-            ],
-            [
-              "Sözsüz aýdym",
-              "1 998 062 (64,3%)"
-            ],
-            [
-              "Ýazylan söz faýly",
-              "1 110 743"
-            ],
-            [
-              "Sözi boş aýdym",
-              "36"
-            ],
-            [
-              "Ýalňyş",
-              "0"
-            ]
-          ]
-        }
       },
       {
         "id": "caveats",
@@ -419,47 +376,6 @@ Error generating stack: `+e.message+`
           "Run the following read-only request to inspect the live facetDistribution.is_national values:"
         ],
         "code": "curl -s -X POST 'https://search.ma.st.com.tm/indexes/tracks/search' \\\n  -H 'Authorization: Bearer YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"q\":\"\",\"limit\":0,\"facets\":[\"is_national\"]}'\n\n// Response facetDistribution.is_national (Dec 30, 2026):\n{\n  \"false\": 3087183,\n  \"true\": 33073\n}\n// 3,087,183 + 33,073 = 3,120,256"
-      },
-      {
-        "id": "turkmen",
-        "title": "Türkmençe gysgaça",
-        "paragraphs": [
-          "Belet Music katalogynyň kesin sany 30.12.2026 ýagdaýyna görä 3 120 256 aýdym: 3 087 183 daşary ýurt aýdymy (98,9%) we 33 073 milli aýdym (1,1%). Meilisearch-iň estimatedTotalHits meýdany 1 000 bilen çäklendirilendir we diňe takmynan san berýär. Kesin jemi san almak üçin is_national fasеtiniň facetDistribution gymmaty ulanylýar; iki gymmatyň jemi indeksdäki resminamalaryň kesin sanyny berýär.",
-          "Iň soňky gezek 12.12.2026-da tassyklandy san 2 991 997 boldy. Şondan bäri katalog +128 259 aýdym (+4,3%) ösdi."
-        ],
-        "table": {
-          "head": [
-            "Sene",
-            "Jemi",
-            "Daşary ýurt",
-            "Milli"
-          ],
-          "numCols": [
-            1,
-            2,
-            3
-          ],
-          "rows": [
-            [
-              "12.12.2026",
-              "2 991 997",
-              "2 958 894",
-              "33 103"
-            ],
-            [
-              "29.12.2026",
-              "3 108 841",
-              "—",
-              "—"
-            ],
-            [
-              "30.12.2026",
-              "3 120 256",
-              "3 087 183",
-              "33 073"
-            ]
-          ]
-        }
       },
       {
         "id": "caveats",

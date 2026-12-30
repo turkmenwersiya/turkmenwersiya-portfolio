@@ -32,19 +32,19 @@ Turkmenwersiya is a technology brand built around one simple idea: real problems
 
 ## Development
 
-This repository ships the built static site deployed to Cloudflare Pages.
+This repository ships the built static site deployed to Cloudflare Workers (static assets).
 
 ### Local preview
 ```sh
-npx wrangler pages dev .
+npx wrangler dev
 ```
-Opens the site at http://localhost:8788 with the same routing as production.
+Opens the site at http://localhost:8787 with the same routing as production.
 
 ### Deploy
 ```sh
-npx wrangler pages deploy . --project-name turkmenwersiya-portfolio
+npx wrangler deploy
 ```
-Cloudflare Pages also deploys on every push to `main`.
+Every push to `main` also deploys automatically via the GitHub Actions workflow in `.github/workflows/deploy.yml`. Add a repository secret named `CLOUDFLARE_API_TOKEN` (a Cloudflare API token with `Workers Scripts:Edit` permission) for the workflow to authenticate.
 
 ### Security headers / PWA
 - `_headers` defines CSP, HSTS, caching and security headers for Cloudflare Pages.
